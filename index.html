@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestphotography 2.8.0 · 下载页</title>
+<meta name="description" content="Bestphotography 2.8.0 下载：Windows 桌面版、Android 版。相机 / 手机成片排版工作台，112 款实拍机身、LUT、RAW 直读、批量导出。">
+<!--
+=====================================================================
+  Bestphotography 下载页 · 使用说明
+  1) 改下载链接：在文件底部 <script> 里找到  const CONFIG = { ... }
+     把 netdiskUrl（网盘分享链接）、netdiskCode（提取码）、github.exe / apk / web 填上即可。
+  2) 换主图：<img src> 处的 address（媒体库托管地址）或换成你自己的图片地址。
+  3) 校验码、版本号、文件大小都在页面文字里，发新版时一并改。
+=====================================================================
+-->
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#090a0d; --panel:#12141a; --panel2:#171a21; --line:rgba(255,255,255,.085);
+  --txt:#f4efe8; --muted:#9b968e; --dim:#6f6b65;
+  --or:#ff6a33; --or2:#ffb057; --grad:linear-gradient(115deg,#ffb057 0%,#ff7a3d 45%,#ee4c20 100%);
+  --sans:"Outfit","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:#090a0d}
+body{font-family:var(--sans);color:var(--txt);-webkit-font-smoothing:antialiased;position:relative;z-index:0;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(1100px 640px at 86% -8%,rgba(255,106,51,.22),transparent 62%),
+    radial-gradient(900px 560px at -8% 22%,rgba(255,140,70,.09),transparent 60%),
+    radial-gradient(900px 700px at 50% 108%,rgba(255,110,50,.10),transparent 62%),
+    linear-gradient(180deg,#0b0c10 0%,#090a0d 40%,#0b0a0b 100%);}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+
+/* topbar */
+.top{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(9,10,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand svg{width:34px;height:34px}
+.brand b{font-size:19px;font-weight:700;letter-spacing:.01em}
+.brand span{font-size:10.5px;color:var(--muted);letter-spacing:.18em;display:block;margin-top:1px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{font-size:14px;color:#c9c3ba;padding:8px 12px;border-radius:9px;transition:.15s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.ver{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:#e4dcd0;border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.035);white-space:nowrap}
+.ver i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-right:7px;vertical-align:1px;box-shadow:0 0 9px var(--or)}
+
+/* hero */
+.hero{padding:66px 0 18px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--or2);font-weight:600;letter-spacing:.18em;font-size:13px}
+.eyebrow::before,.eyebrow::after{content:"";width:22px;height:2px;background:var(--grad);border-radius:2px}
+.hero h1{font-size:54px;line-height:1.16;font-weight:900;letter-spacing:-.01em;margin-top:18px}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:760px;margin:18px auto 0;font-size:17.5px;line-height:1.8;color:#b7b1a8}
+.hero p.lead b{color:#efe6da;font-weight:600}
+.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.badge{font-size:13px;color:#e3dcd2;border:1px solid var(--line);background:rgba(255,255,255,.035);padding:8px 14px;border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--or);box-shadow:0 0 8px var(--or)}
+
+.shot{position:relative;margin:40px auto 0;max-width:980px;border-radius:20px;padding:1px;
+  background:linear-gradient(150deg,rgba(255,180,110,.55),rgba(255,255,255,.06) 26%,rgba(255,255,255,.05) 74%,rgba(255,110,50,.35));
+  box-shadow:0 44px 100px -24px rgba(0,0,0,.85)}
+.shot-in{border-radius:19px;overflow:hidden;background:#000}
+.shot-cap{margin-top:16px;font-size:13.5px;color:var(--muted);display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.shot-cap b{color:#e9e1d6;font-weight:600}
+
+/* section */
+section.blk{padding:58px 0 0}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.sec-head .no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--or);border:1px solid rgba(255,130,70,.42);padding:4px 9px;border-radius:8px;background:rgba(255,106,51,.08)}
+.sec-head h2{font-size:29px;font-weight:800;letter-spacing:.01em}
+.sec-head .hint{font-size:13.5px;color:var(--dim);align-self:flex-end;padding-bottom:4px}
+.sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent)}
+
+/* notice + netdisk */
+.notice{display:none;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.7;color:#ffe2b8;background:rgba(255,150,60,.09);border:1px solid rgba(255,150,60,.32);border-radius:14px;padding:13px 16px;margin-bottom:16px}
+.notice.show{display:flex}
+.notice code{font-family:var(--mono);font-size:12.5px;color:#ffd08a;background:rgba(0,0,0,.28);padding:1px 6px;border-radius:5px}
+
+.nd{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(100deg,rgba(255,120,60,.14),rgba(20,22,28,.7) 46%);border:1px solid rgba(255,150,90,.28);border-radius:var(--radius);padding:16px 20px;margin-bottom:18px}
+.nd.hide{display:none}
+.nd .ttl{font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:9px}
+.nd .ttl s{text-decoration:none;font-family:var(--mono);font-size:10px;color:var(--or2);border:1px solid rgba(255,150,90,.4);padding:2px 6px;border-radius:5px;letter-spacing:.08em}
+.nd .info{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.6;word-break:break-all}
+.nd .info b{color:#ffe6cc;font-family:var(--mono);font-weight:600}
+.nd .sp{flex:1}
+.nd .copy{border:1px solid rgba(255,150,90,.45);background:rgba(255,106,51,.14);color:#ffd9bd;font-size:13px;font-weight:600;padding:9px 15px;border-radius:10px;cursor:pointer;font-family:var(--sans);transition:.15s}
+.nd .copy:hover{background:rgba(255,106,51,.24)}
+
+/* download cards */
+.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.dl{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(24,26,32,.94),rgba(15,16,21,.92));border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;overflow:hidden}
+.dl::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--grad);opacity:.9}
+.dl .os{display:flex;align-items:center;gap:11px}
+.dl .os .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,106,51,.12);border:1px solid rgba(255,130,70,.3);display:flex;align-items:center;justify-content:center;flex:none}
+.dl .os .ic svg{width:20px;height:20px;stroke:var(--or2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dl .os b{font-size:20px;font-weight:700;display:block}
+.dl .os span{font-size:11px;color:var(--dim);font-family:var(--mono);letter-spacing:.06em}
+.dl .file{margin-top:14px;font-family:var(--mono);font-size:12.5px;color:#e6dfd4;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:9px 11px;word-break:break-all}
+.dl .meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:11px}
+.dl .meta span{font-size:11.5px;color:#b9b3aa;background:rgba(255,255,255,.045);border:1px solid var(--line);padding:3px 8px;border-radius:7px}
+.dl ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.dl ul li{position:relative;padding-left:14px;font-size:12.8px;line-height:1.6;color:#b8b2a9}
+.dl ul li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--or)}
+.dl .btns{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:9px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;border:none;font-family:var(--sans);transition:.15s;width:100%}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-p{background:var(--grad);color:#1b0d05;box-shadow:0 10px 26px -10px rgba(255,106,51,.6)}
+.btn-p:hover{filter:brightness(1.07)}
+.btn-g{background:rgba(255,255,255,.04);color:#dcd5cb;border:1px solid var(--line)}
+.btn-g:hover{background:rgba(255,255,255,.08);color:#fff}
+.btn.gone{display:none}
+.dl .tip{font-size:11.5px;color:var(--dim);text-align:center}
+.pend{display:none;align-items:center;justify-content:center;gap:6px;font-size:11.5px;color:#ffcf94;background:rgba(255,150,60,.1);border:1px dashed rgba(255,150,60,.4);border-radius:9px;padding:7px 8px;text-align:center;line-height:1.5}
+.pend.show{display:flex}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:linear-gradient(180deg,rgba(22,24,30,.8),rgba(14,15,19,.6));border:1px solid var(--line);border-radius:16px;padding:18px 19px}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--or);letter-spacing:.08em}
+.step h3{font-size:17px;font-weight:700;margin-top:7px}
+.step p{font-size:13px;line-height:1.75;color:#b4aea5;margin-top:8px}
+.step p code{font-family:var(--mono);font-size:12px;color:#ffd8b8;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:4px}
+
+/* req table */
+.req{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.req .card{background:linear-gradient(180deg,rgba(24,26,32,.9),rgba(14,15,19,.8));border:1px solid var(--line);border-radius:16px;padding:18px 19px}
+.req .card h3{font-size:17.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.req .card h3 span{font-family:var(--mono);font-size:10.5px;color:var(--dim);font-weight:400;margin-left:auto;letter-spacing:.06em}
+.req .card ul{list-style:none;margin-top:11px;display:flex;flex-direction:column;gap:8px}
+.req .card li{position:relative;padding-left:14px;font-size:12.8px;line-height:1.66;color:#bfb9b0}
+.req .card li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--or)}
+.req .card li b{color:#efe8dd;font-weight:600}
+
+/* sha table */
+.sha{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(14,15,19,.6)}
+.sha .row{display:grid;grid-template-columns:200px 110px 1fr 76px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:12.8px}
+.sha .row:last-child{border-bottom:none}
+.sha .row.hd{color:var(--dim);font-size:11.5px;letter-spacing:.08em;background:rgba(255,255,255,.025)}
+.sha .row .f{font-family:var(--mono);color:#ece5da;word-break:break-all}
+.sha .row .s{color:#b9b3aa}
+.sha .row .h{font-family:var(--mono);font-size:11.5px;color:#a7a198;word-break:break-all;line-height:1.55}
+.sha .row button{font-family:var(--sans);font-size:12px;color:#ffd9bd;background:rgba(255,106,51,.12);border:1px solid rgba(255,150,90,.35);border-radius:8px;padding:6px 0;cursor:pointer}
+.sha .row button:hover{background:rgba(255,106,51,.22)}
+.sha-note{margin-top:11px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.sha-note code{font-family:var(--mono);font-size:12px;color:#ffd8b8;background:rgba(0,0,0,.3);padding:1px 6px;border-radius:4px}
+
+/* changelog */
+.log{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(22,24,30,.75),rgba(14,15,19,.55));padding:20px 22px}
+.log .v{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.log .v b{font-size:19px;font-weight:700}
+.log .v span{font-family:var(--mono);font-size:11.5px;color:var(--or2);border:1px solid rgba(255,150,90,.35);border-radius:6px;padding:2px 7px}
+.log .v em{font-style:normal;font-size:12.5px;color:var(--dim);margin-left:auto}
+.log ul{list-style:none;margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:9px 26px}
+.log li{position:relative;padding-left:15px;font-size:13.2px;line-height:1.7;color:#bdb7ae}
+.log li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:2px;background:var(--grad);transform:rotate(45deg)}
+.log li b{color:#f0e9de;font-weight:600}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.faq details{background:rgba(18,20,26,.8);border:1px solid var(--line);border-radius:14px;padding:0 18px;font-size:13.5px;line-height:1.75}
+.faq summary{cursor:pointer;list-style:none;padding:15px 0;font-weight:600;color:#ece5da;display:flex;align-items:center;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";font-family:var(--mono);color:var(--or);font-size:16px;width:14px}
+.faq details[open] summary::before{content:"–"}
+.faq details p{padding:0 0 15px 24px;color:#b3ada4}
+
+/* footer */
+footer{margin-top:66px;border-top:1px solid var(--line);padding:26px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+footer .l{font-size:12.5px;color:var(--muted);line-height:1.8}
+footer .l b{color:#e2dbd1;font-weight:600}
+footer .r{font-size:11.5px;color:var(--dim);line-height:1.7;max-width:520px;text-align:right}
+footer a.top-link{color:var(--muted);font-size:12.5px}
+footer a.top-link:hover{color:#fff}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:rgba(24,22,20,.96);border:1px solid rgba(255,150,90,.4);color:#ffe7d2;font-size:14px;padding:12px 20px;border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.6);transition:.25s;z-index:99;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* responsive */
+@media (max-width:960px){
+  .grid3,.req,.steps{grid-template-columns:1fr}
+  .faq{grid-template-columns:1fr}
+  .log ul{grid-template-columns:1fr}
+  .hero h1{font-size:40px}
+  .nav{display:none}
+  .sha .row{grid-template-columns:1fr 1fr;gap:6px 12px}
+  .sha .row.hd{display:none}
+  .sha .row .h{grid-column:1 / -1}
+  footer .r{text-align:left}
+}
+@media (max-width:560px){
+  .hero{padding-top:42px}
+  .hero h1{font-size:32px}
+  .hero p.lead{font-size:15.5px}
+  .wrap{padding:0 16px}
+  .brand span{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 顶栏 ===== -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa45c"/><stop offset="1" stop-color="#ee4c20"/></linearGradient></defs>
+        <rect x="3" y="3" width="58" height="58" rx="17" fill="#17181d" stroke="url(#lg)" stroke-width="5"/>
+        <circle cx="32" cy="32" r="16" fill="none" stroke="url(#lg)" stroke-width="3.4"/>
+        <path d="M32 18.5 L43.5 25.2 V38.8 L32 45.5 L20.5 38.8 V25.2 Z" fill="none" stroke="#ffe1c6" stroke-width="2.4" stroke-linejoin="round" opacity=".92"/>
+        <circle cx="32" cy="32" r="4.2" fill="url(#lg)"/>
+      </svg>
+      <div><b>Bestphotography</b><span>暗房排版台</span></div>
+    </a>
+    <nav class="nav">
+      <a href="#download">下载</a>
+      <a href="#usage">安装</a>
+      <a href="#req">系统要求</a>
+      <a href="#sha">校验</a>
+      <a href="#log">更新日志</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="ver"><i></i>v2.8.0</div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== 首屏 ===== -->
+  <section class="hero wrap">
+    <div class="eyebrow">相机 / 手机 · 成片排版工作台</div>
+    <h1>把相机和成片，<br><em>放进同一张画框。</em></h1>
+    <p class="lead">导入一张照片，<b>EXIF 自动识机</b> → 贴进真实机身屏幕 → <b>套 LUT / 调构图 / 排参数</b> → 一键导出高清成片。电脑、手机、平板都能用，全程本地渲染，<b>照片不上传、无水印</b>。</p>
+    <div class="badges">
+      <span class="badge"><i></i>免安装 · 单文件</span>
+      <span class="badge"><i></i>112 款实拍机身</span>
+      <span class="badge"><i></i>14 款内置 LUT + 自定义 .cube</span>
+      <span class="badge"><i></i>RAW 直读</span>
+      <span class="badge"><i></i>Windows · Android 双端</span>
+    </div>
+    <div class="shot"><div class="shot-in">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XHyibuJVPoiFzzxzNVlcFG1nnKf" width="1600" height="1000" alt="Bestphotography 桌面版界面：Sony A7C II 上下分屏 + 参数排版">
+    </div></div>
+    <div class="shot-cap"><span><b>Windows 桌面版</b> 实机截图</span><span>·</span><span>四大玩法：经典机身成片 / 拍立得相纸 / 相机取景器 / 车窗外</span></div>
+  </section>
+
+  <!-- ===== 下载 ===== -->
+  <section class="blk wrap" id="download">
+    <div class="sec-head"><span class="no">01</span><h2>下载</h2><span class="hint">选一个平台，下载后直接双击运行 / 安装</span><span class="rule"></span></div>
+
+    <div class="notice" id="notice">
+      <div><b>配置提示（把链接填好后这条会自动消失）：</b>用记事本打开本文件，搜索 <code>netdiskUrl</code>，把网盘分享链接、提取码和 GitHub 下载地址填进 <code>CONFIG</code> 里即可。三个文件也可以只放一个网盘链接（建议把安装包打包成一个 zip，或分别上传后把三个直链填进 <code>github</code>）。</div>
+    </div>
+
+    <div class="nd" id="ndBox">
+      <div>
+        <div class="ttl">网盘下载（一个链接含全部 3 个文件）<s>推荐</s></div>
+        <div class="info" id="ndInfo">还没有填写网盘链接</div>
+      </div>
+      <div class="sp"></div>
+      <button class="copy" id="copyNd" type="button">复制链接 + 提取码</button>
+    </div>
+
+    <div class="grid3">
+      <!-- Windows -->
+      <div class="dl">
+        <div class="os">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.2 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg></div>
+          <div><b>Windows 桌面版</b><span>EXE · v2.8.0</span></div>
+        </div>
+        <div class="file">Bestphotography.exe</div>
+        <div class="meta"><span>12.5 MB</span><span>免安装</span><span>Windows 10 / 11 64 位</span></div>
+        <ul>
+          <li>单文件免安装，双击即用，无需解压</li>
+          <li>需系统自带 Microsoft Edge WebView2 运行时</li>
+          <li>内置 FTP 接收端 + 盘符 / USB 扫描，可改「保存位置」</li>
+          <li>112 款机身图、RAW 解码已内嵌，断网可用</li>
+        </ul>
+        <div class="btns">
+          <button class="btn btn-p" type="button" data-netdisk="win"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>网盘下载 EXE</button>
+          <a class="btn btn-g gone" data-gh="exe" href="#" target="_blank" rel="noopener">GitHub 直链下载</a>
+          <div class="pend show">链接待填写</div>
+        </div>
+      </div>
+      <!-- Android -->
+      <div class="dl">
+        <div class="os">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.4"/><path d="M10.5 18.5h3"/></svg></div>
+          <div><b>Android 版</b><span>APK · v2.8.0</span></div>
+        </div>
+        <div class="file">Bestphotography.apk</div>
+        <div class="meta"><span>10.7 MB</span><span>Android 10+</span><span>手机 / 平板通用</span></div>
+        <ul>
+          <li>手机竖屏单列，平板横屏与电脑版一致</li>
+          <li>触屏：单指拖动、双指捏合 1×–3×、双击复位</li>
+          <li>导入照片拉起系统相册；导出到 下载/Bestphotography</li>
+          <li>内置 FTP（端口 2121）+ 读卡器 / U 盘读取</li>
+        </ul>
+        <div class="btns">
+          <button class="btn btn-p" type="button" data-netdisk="apk"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>网盘下载 APK</button>
+          <a class="btn btn-g gone" data-gh="apk" href="#" target="_blank" rel="noopener">GitHub 直链下载</a>
+          <div class="pend show">链接待填写</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 安装步骤 ===== -->
+  <section class="blk wrap" id="usage">
+    <div class="sec-head"><span class="no">02</span><h2>三步装好</h2><span class="hint">免费、无广告，照片只在本机处理</span><span class="rule"></span></div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">STEP 1</div>
+        <h3>下载文件</h3>
+        <p>点上面的下载按钮，把 <code>Bestphotography.exe</code>（Windows 电脑）或 <code>Bestphotography.apk</code>（安卓手机 / 平板）保存到本地，不用解压、不用安装器。</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 2</div>
+        <h3>首次运行提示</h3>
+        <p>Windows 若出现「Windows 已保护你的电脑」，点 <b>更多信息 → 仍要运行</b>（个人开发未购买代码签名证书）；安卓提示「未知来源 / 未经商店审批」时选择 <b>继续安装</b>。<br>可用下方 SHA-256 校验文件没被改动。</p>
+      </div>
+      <div class="step">
+        <div class="n">STEP 3</div>
+        <h3>导入照片开工</h3>
+        <p>点「导入照片」或直接把照片 / RAW 拖进窗口；右侧「玩法」切换四种成片风格，「调色」选 LUT 或导入自己的 <code>.cube</code>，右上角选格式与尺寸后「导出」。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 系统要求 ===== -->
+  <section class="blk wrap" id="req">
+    <div class="sec-head"><span class="no">03</span><h2>各平台系统要求</h2><span class="hint">同一套功能，同源渲染</span><span class="rule"></span></div>
+    <div class="req">
+      <div class="card">
+        <h3>Windows 桌面版<span>EXE</span></h3>
+        <ul>
+          <li><b>系统：</b>Windows 10 / 11（64 位）</li>
+          <li><b>运行库：</b>系统自带 Microsoft Edge WebView2 运行时；精简系统缺失时安装微软官方 WebView2 Runtime 即可</li>
+          <li><b>安装包：</b>单文件约 12.5 MB，免安装，双击运行</li>
+          <li><b>操作：</b>鼠标 + 键盘；默认窗口 1440×900，可自由拉伸</li>
+          <li><b>离线：</b>页面、112 款机身图、RAW 解码器全部内嵌，断网可用</li>
+          <li><b>保存：</b>默认 <code>图片\Bestphotography\成片导出</code>，可在「保存位置」菜单修改</li>
+          <li><b>相机传输：</b>内置 FTP 接收端（默认端口 21）+ 盘符 / USB 扫描</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Android 版<span>APK</span></h3>
+        <ul>
+          <li><b>系统：</b>Android 10 及以上（minSdk 29 / targetSdk 34）</li>
+          <li><b>安装包：</b>约 10.7 MB；安装需允许「未知来源应用」</li>
+          <li><b>设备：</b>手机与平板通用，旋屏保留当前状态</li>
+          <li><b>触屏：</b>单指拖动、双指捏合 1×–3×、双击复位</li>
+          <li><b>导入：</b>导入照片拉起系统相册 / 照片选择器</li>
+          <li><b>保存：</b>导出到 <code>下载/Bestphotography</code>，无需存储权限</li>
+          <li><b>相机传输：</b>内置 FTP（端口 2121）+ 读卡器 / U 盘读取</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 校验 ===== -->
+  <section class="blk wrap" id="sha">
+    <div class="sec-head"><span class="no">04</span><h2>文件校验（SHA-256）</h2><span class="hint">防止下载到被篡改 / 重打包的文件</span><span class="rule"></span></div>
+    <div class="sha">
+      <div class="row hd"><div>文件名</div><div>大小</div><div>SHA-256</div><div></div></div>
+      <div class="row"><div class="f">Bestphotography.exe</div><div class="s">12,473,856 字节</div><div class="h">a8f0df317fbdd63a1d7f5cc6b419dcdba69dd1431862361f43987fda40595a0e</div><button type="button" class="cp" data-copy="a8f0df317fbdd63a1d7f5cc6b419dcdba69dd1431862361f43987fda40595a0e">复制</button></div>
+      <div class="row"><div class="f">Bestphotography.apk</div><div class="s">10,655,738 字节</div><div class="h">9bb47b5f0af46de14404b4c9b888468e6bb2f046b78aeeff46923e21e71245f8</div><button type="button" class="cp" data-copy="9bb47b5f0af46de14404b4c9b888468e6bb2f046b78aeeff46923e21e71245f8">复制</button></div>
+    </div>
+    <p class="sha-note">Windows 校验：按 <code>Win + R</code> 输入 <code>cmd</code> 回车，然后执行 <code>certutil -hashfile Bestphotography.exe SHA256</code>，对比上面那串字符是否一致。安卓 / Mac 可以用任一哈希工具计算。若不一致，说明文件被改过，请删除后从本页重新下载。</p>
+  </section>
+
+  <!-- ===== 更新日志 ===== -->
+  <section class="blk wrap" id="log">
+    <div class="sec-head"><span class="no">05</span><h2>更新日志</h2><span class="rule"></span></div>
+    <div class="log">
+      <div class="v"><b>v2.8.0</b><span>LATEST</span><em>2026-12</em></div>
+      <ul>
+        <li><b>机身库扩充到 112 款：</b>75 款相机 + 37 款手机，全部实拍产品图抠除背景，手机保留前置开孔</li>
+        <li><b>新增三种玩法：</b>拍立得相纸（9 款边框）、相机取景器（3 款 + LED 参数条）、车窗外（3 款车窗 × 4 种玻璃氛围）</li>
+        <li><b>索尼相机传输：</b>Windows / 安卓版均可修改接收文件夹（传输箱）位置，重启仍然有效</li>
+        <li><b>Windows 新增「保存位置」设置：</b>可把成片与 ZIP 保存到任意文件夹，导出后自动打开并选中</li>
+        <li><b>调色升级：</b>14 款内置 3D LUT + 导入 .cube，自定义 LUT 本机缓存，支持「仅套 LUT 导出」纯照片</li>
+        <li><b>导入导出：</b>各品牌 RAW 直读、批量队列 + ZIP 打包、PNG 无损 / JPG 92% / JPG 80%、最高原图尺寸</li>
+        <li><b>手机端优化：</b>修复界面遮挡，安卓导入改为拉起系统相册，手机 / 平板自适应</li>
+        <li><b>Windows / Android 版本号统一为 2.8.0</b>，同一套渲染引擎、同一套机身与 LUT 数据</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="blk wrap" id="faq">
+    <div class="sec-head"><span class="no">06</span><h2>常见问题</h2><span class="rule"></span></div>
+    <div class="faq">
+      <details open><summary>Windows 提示「未知发布者 / 已保护你的电脑」怎么办？</summary><p>点「更多信息」→「仍要运行」。这是因为我个人开发没有购买代码签名证书（一年好几千），不是病毒。不放心可以用上面的 SHA-256 校验文件。</p></details>
+      <details><summary>Windows 打开白屏 / 闪退？</summary><p>最可能是系统缺少 Microsoft Edge WebView2 运行时（极精简版或老系统会有）。到微软官网搜「WebView2 Runtime」下载安装（约 150 MB）后再打开即可。</p></details>
+      <details><summary>安卓提示「应用未经商店审批 / 存在风险」？</summary><p>选择「继续安装 / 仍要安装」。安装前需在系统设置里允许该来源安装应用。这是所有不上架应用商店的个人 APK 都会出现的提示。</p></details>
+      <details><summary>软件收费吗？会不会上传我的照片？</summary><p>免费，无广告、无水印。所有渲染、LUT、RAW 解码都在本机完成，照片不会上传到任何服务器，断网也能用。</p></details>
+      <details><summary>以后怎么更新？</summary><p>回到本页下载新版，覆盖旧的 exe 或重新安装 apk 即可，没有账号系统，本地设置与缓存都会保留。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="l">
+      <b>Bestphotography · 暗房排版台 v2.8.0</b><br>
+      个人独立开发 · 免费分享 · 与各相机 / 手机品牌无官方关联<br>
+      品牌名称、商标与设备外观仅用于识别拍摄机型，不用于商业宣传
+    </div>
+    <div class="r">
+      本页为个人软件的下载页，不是应用商店；软件按现状提供，导出成片版权归拍摄者所有。<br>
+      <a class="top-link" href="#top">↑ 回到顶部</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   ① 改下载地址：改下面 CONFIG 引号里的内容（改完保存即可）
+   ---------------------------------------------------------------------
+   netdiskUrl  : 网盘分享链接（留空 "" 则页面不显示网盘区块，只走 GitHub）
+   netdiskCode : 网盘提取码（没有就留空 ""）
+   github.exe  : Windows 版直链
+   github.apk  : 安卓版直链
+   github.web  : 网页版直链（当前页面没有网页版卡片，留空即可）
+   ===================================================================== */
+const CONFIG = {
+  netdiskUrl : "",
+  netdiskCode: "",
+  github : {
+    exe: "https://github.com/haibao222/Bestphotography/releases/download/v2.8.0/Bestphotography.exe",
+    apk: "https://github.com/haibao222/Bestphotography/releases/download/v2.8.0/Bestphotography.apk",
+    web: ""
+  }
+};
+/* ===================================================================== */
+
+const $ = (s, r) => (r || document).querySelectorAll(s);
+const toast = (msg) => {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+};
+const copyText = async (text) => {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    try {
+      const ta = document.createElement('textarea'); ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-999px;top:0'; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove(); return true;
+    } catch (e2) { return false; }
+  }
+};
+
+(function applyConfig(){
+  const hasNd = !!(CONFIG.netdiskUrl && CONFIG.netdiskUrl.trim());
+  const ndBox = document.getElementById('ndBox');
+  const ndInfo = document.getElementById('ndInfo');
+  const notice = document.getElementById('notice');
+  const copyNd = document.getElementById('copyNd');
+  const ghUrl = (k) => (CONFIG.github && CONFIG.github[k]) ? String(CONFIG.github[k]).trim() : '';
+  const anyGh = !!(ghUrl('exe') || ghUrl('apk'));
+
+  // 网盘区块：没填网盘链接就整块隐藏
+  if (hasNd) {
+    ndBox.classList.remove('hide');
+    ndInfo.innerHTML = '链接：<b>' + CONFIG.netdiskUrl.trim() + '</b>' +
+      (CONFIG.netdiskCode ? ' ｜ 提取码：<b>' + CONFIG.netdiskCode.trim() + '</b>' : ' ｜ 无需提取码');
+    copyNd.disabled = false;
+  } else {
+    ndBox.classList.add('hide');
+  }
+
+  // 顶部配置提示：只有网盘和 GitHub 都还没填时才显示
+  notice.classList.toggle('show', !hasNd && !anyGh);
+
+  // 复制链接 + 提取码
+  copyNd.addEventListener('click', async () => {
+    if (!hasNd) { toast('还没有可复制的网盘链接'); return; }
+    const txt = CONFIG.netdiskUrl.trim() + (CONFIG.netdiskCode ? (' 提取码：' + CONFIG.netdiskCode.trim()) : '');
+    toast((await copyText(txt)) ? '已复制：链接 + 提取码' : '复制失败，请手动选择复制');
+  });
+
+  // 每张下载卡：按配置决定显示哪些按钮
+  $('.dl').forEach(card => {
+    const ndBtn = card.querySelector('[data-netdisk]');
+    const ghBtn = card.querySelector('[data-gh]');
+    const pend  = card.querySelector('.pend');
+    const fileEl = card.querySelector('.file');
+    const file  = fileEl ? fileEl.textContent.trim() : '';
+    const url   = ghBtn ? ghUrl(ghBtn.getAttribute('data-gh')) : '';
+    const ghOk  = !!url;
+
+    if (ghBtn) {
+      if (ghOk) { ghBtn.href = url; ghBtn.classList.remove('gone'); }
+      else { ghBtn.classList.add('gone'); }
+    }
+
+    if (hasNd) {
+      if (ndBtn) ndBtn.style.display = '';
+      if (ghBtn) ghBtn.classList.toggle('gone', !ghOk);
+    } else if (ghOk) {
+      // 没填网盘：把 GitHub 链接升级成主按钮
+      if (ndBtn) ndBtn.style.display = 'none';
+      ghBtn.classList.remove('btn-g');
+      ghBtn.classList.add('btn-p');
+      ghBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>GitHub 下载 ' + file;
+    } else {
+      if (ndBtn) ndBtn.style.display = 'none';
+    }
+
+    pend.classList.toggle('show', !hasNd && !ghOk);
+  });
+
+  // 网盘按钮点击
+  $('[data-netdisk]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!hasNd) return;
+      window.open(CONFIG.netdiskUrl.trim(), '_blank', 'noopener');
+    });
+  });
+})();
+
+// 复制 SHA-256
+$('.cp').forEach(b => b.addEventListener('click', async () => {
+  const ok = await copyText(b.getAttribute('data-copy'));
+  toast(ok ? '已复制 SHA-256' : '复制失败，请手动长按复制');
+}));
+
+// 点击导航高亮（可选的小细节，不影响功能）
+$('.nav a').forEach(a => a.addEventListener('click', () => {
+  $('.nav a').forEach(x => x.style.color = '');
+  a.style.color = '#fff';
+}));
+</script>
+</body>
+</html>
